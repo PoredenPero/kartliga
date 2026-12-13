@@ -1,0 +1,47 @@
+.head {
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  background: transparent;
+}
+
+.round {
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.race-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.race-link:hover {
+  text-decoration: underline;
+}
+
+.gap {
+  margin-right: 10px;
+  color: var(--kl-purple);
+}
+
+.note {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+tr.mat-mdc-row {
+  transition: background 0.2s;
+}
+
+tr.mat-mdc-row:hover {
+  background: var(--kl-raised);
+}

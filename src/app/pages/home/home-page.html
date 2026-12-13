@@ -1,0 +1,106 @@
+<div class="container page">
+  <section class="hero" aria-labelledby="next-title">
+    @if (nextRace(); as race) {
+      <article class="next anim-up">
+        <div class="stripe check" aria-hidden="true"></div>
+        <p class="kicker">Naslednja dirka · {{ race.round }}. od {{ league.races().length }}</p>
+        <h1 id="next-title" class="display">{{ race.name }}</h1>
+        <p class="meta">
+          <span><fa-icon [icon]="icons.faCalendarDays" />{{ nextDate() }}</span>
+          <span><fa-icon [icon]="icons.faLocationDot" />{{ nextTrack()?.name }}, {{ nextTrack()?.lengthM }} m</span>
+        </p>
+        <app-countdown [target]="race.date" />
+        <div class="cta">
+          <a mat-flat-button [routerLink]="['/dirke', race.id]">
+            Prijavi se na dirko <fa-icon [icon]="icons.faArrowRight" class="after" />
+          </a>
+          <div class="cap">
+            <span class="muted">{{ race.registeredIds.length }} od {{ race.maxDrivers }} mest zasedenih</span>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="nextCapacity()?.percent ?? 0"
+              [class]="nextCapacity()?.barClass ?? ''"
+              aria-label="Zasedenost naslednje dirke"
+            />
+          </div>
+        </div>
+      </article>
+    } @else {
+      <article class="next anim-up">
+        <p class="kicker">Sezona</p>
+        <h1 id="next-title" class="display">Sezona je končana</h1>
+        <p class="meta">Hvala vsem voznikom. Nova sezona se začne jeseni.</p>
+      </article>
+    }
+
+    <div class="standings-preview">
+      <div class="section-head">
+        <h2 class="kicker plain">Prvenstvo · vodilni</h2>
+        <a routerLink="/prvenstvo" class="link-arrow">Celotna lestvica →</a>
+      </div>
+      <app-podium [top]="top3()" />
+    </div>
+  </section>
+
+  <section class="section season-wrap" aria-labelledby="season-title">
+    <div class="section-head">
+      <h2 id="season-title" class="h2">Sezona 2026/27</h2>
+      @if (record(); as rec) {
+        <p class="record">
+          <fa-icon [icon]="icons.faStopwatch" /> Rekord sezone <strong>{{ rec.value }}</strong>
+          <span class="muted">{{ rec.note }}</span>
+        </p>
+      }
+    </div>
+    <ol class="season">
+      @for (r of season(); track r.race.id; let i = $index) {
+        <li class="anim-up" [style.--i]="i" [class]="'round ' + r.state">
+          <a [routerLink]="['/dirke', r.race.id]">
+            <span class="rnd">R{{ r.race.round }}</span>
+            <span class="city">{{ r.city }}</span>
+            <span class="date">{{ r.date }}</span>
+            <span class="result">{{ r.label }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (lastRace(); as race) {
+    <section class="section" aria-labelledby="last-title">
+      <div class="section-head">
+        <h2 id="last-title" class="h2">Zadnja dirka: {{ race.name }}</h2>
+        <a [routerLink]="['/dirke', race.id]" class="link-arrow">Vsi rezultati →</a>
+      </div>
+      <div role="table" aria-label="Najboljših pet na zadnji dirki" class="rows">
+        <div role="row" class="head-row" [style.grid-template-columns]="resultColumns">
+          <span role="columnheader">Mesto</span>
+          <span role="columnheader">Voznik</span>
+          <span role="columnheader" class="opt">Naj krog</span>
+          <span role="columnheader" class="right opt">Zaostanek</span>
+          <span role="columnheader" class="right">Točke</span>
+        </div>
+        @for (row of lastResults(); track row.driver.id; let i = $index) {
+          <app-driver-row
+            class="anim-slide"
+            [style.--i]="i"
+            [position]="row.result.position"
+            [driver]="row.driver"
+            [team]="row.team"
+            [columns]="resultColumns"
+            [highlight]="i === 0"
+          >
+            <span role="cell" class="mono opt" [class.fastest]="row.fastest">
+              {{ row.lap }}
+              @if (row.fastest) {
+                <span class="visually-hidden">(najhitrejši krog)</span>
+              }
+            </span>
+            <span role="cell" class="mono right muted opt">{{ row.gap }}</span>
+            <span role="cell" class="points right">{{ row.points }}</span>
+          </app-driver-row>
+        }
+      </div>
+    </section>
+  }
+</div>

@@ -1,0 +1,67 @@
+<div class="container page">
+  <app-auth-shell
+    mode="registracija"
+    kicker="Nov voznik"
+    title="Pridruži se ligi"
+    text="Ustvari račun, izberi razred in se prijavi na prvo dirko sezone."
+  >
+    <form novalidate (submit)="onSubmit($event)" aria-labelledby="register-title">
+      <h2 id="register-title" class="visually-hidden">Registracija</h2>
+
+      <div class="two">
+        <mat-form-field appearance="outline">
+          <mat-label>Ime</mat-label>
+          <input matInput autocomplete="given-name" [formField]="registerForm.firstName" />
+          @if (registerForm.firstName().touched() && registerForm.firstName().invalid()) {
+            <mat-error>{{ registerForm.firstName().errors()[0].message }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Priimek</mat-label>
+          <input matInput autocomplete="family-name" [formField]="registerForm.lastName" />
+          @if (registerForm.lastName().touched() && registerForm.lastName().invalid()) {
+            <mat-error>{{ registerForm.lastName().errors()[0].message }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-pošta</mat-label>
+        <input matInput type="email" autocomplete="email" [formField]="registerForm.email" />
+        @if (registerForm.email().touched() && registerForm.email().invalid()) {
+          <mat-error>{{ registerForm.email().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Geslo</mat-label>
+        <input matInput type="password" autocomplete="new-password" [formField]="registerForm.password" />
+        @if (registerForm.password().touched() && registerForm.password().invalid()) {
+          <mat-error>{{ registerForm.password().errors()[0].message }}</mat-error>
+        } @else {
+          <mat-hint>Vsaj 8 znakov</mat-hint>
+        }
+      </mat-form-field>
+
+      <div class="field-block">
+        <p class="label" id="class-label">Razred</p>
+        <mat-chip-listbox aria-labelledby="class-label" [formField]="registerForm.driverClass">
+          <mat-chip-option value="Junior">Junior (14–17 let)</mat-chip-option>
+          <mat-chip-option value="Senior">Senior (18+)</mat-chip-option>
+        </mat-chip-listbox>
+      </div>
+
+      <div class="field-block">
+        <mat-checkbox [formField]="registerForm.rules">Sprejemam pravila lige in varnostna navodila</mat-checkbox>
+        @if (registerForm.rules().touched() && registerForm.rules().invalid()) {
+          <p class="error" role="alert">{{ registerForm.rules().errors()[0].message }}</p>
+        }
+      </div>
+
+      <button mat-flat-button type="submit" class="submit">
+        <fa-icon [icon]="faUserPlus" class="gap" />Ustvari račun
+      </button>
+      <p class="switch-text muted">Že imaš račun? <a routerLink="/prijava">Prijavi se</a></p>
+    </form>
+  </app-auth-shell>
+</div>

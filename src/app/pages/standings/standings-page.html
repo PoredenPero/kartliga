@@ -1,0 +1,86 @@
+<div class="container page">
+  <app-page-header
+    [kicker]="kicker()"
+    title="Lestvica prvenstva"
+    description="Točke se po vsaki potrjeni dirki izračunajo samodejno. Klikni na voznika za njegov profil."
+  />
+
+  <mat-tab-group animationDuration="250ms" mat-stretch-tabs="false" mat-align-tabs="start">
+    <mat-tab label="Vozniki">
+      <div class="toolbar">
+        <mat-chip-listbox aria-label="Filter po razredu" [value]="classFilter()" (change)="onFilter($event)">
+          <mat-chip-option value="vsi">Vsi razredi</mat-chip-option>
+          <mat-chip-option value="Junior">Junior</mat-chip-option>
+          <mat-chip-option value="Senior">Senior</mat-chip-option>
+        </mat-chip-listbox>
+        <span class="muted count" aria-live="polite">{{ rows().length }} voznikov</span>
+      </div>
+
+      <div role="table" aria-label="Lestvica voznikov" class="rows">
+        <div role="row" class="head-row" [style.grid-template-columns]="driverColumns">
+          <span role="columnheader">Mesto</span>
+          <span role="columnheader">Voznik</span>
+          <span role="columnheader" class="opt">Dirke</span>
+          <span role="columnheader" class="opt">Zmage</span>
+          <span role="columnheader" class="opt">Stopničke</span>
+          <span role="columnheader" class="right opt">Zaostanek</span>
+          <span role="columnheader" class="right">Točke</span>
+        </div>
+        @for (row of rows(); track row.driver.id; let i = $index) {
+          <app-driver-row
+            class="anim-slide"
+            [style.--i]="i"
+            [position]="row.position"
+            [driver]="row.driver"
+            [team]="row.team"
+            [columns]="driverColumns"
+            [highlight]="row.position === 1"
+          >
+            <span role="cell" class="opt">{{ row.races }}</span>
+            <span role="cell" class="opt">{{ row.wins }}</span>
+            <span role="cell" class="opt">{{ row.podiums }}</span>
+            <span role="cell" class="right muted mono opt">{{ row.gap === 0 ? '–' : row.gap }}</span>
+            <span role="cell" class="right pts-cell">
+              <span class="points">{{ row.points }}</span>
+              <span class="bar" aria-hidden="true"><span [style.width]="barWidth(row.points)" [style.background]="row.team.color"></span></span>
+            </span>
+          </app-driver-row>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Ekipe">
+      <ol class="teams">
+        @for (row of league.teamStandings(); track row.team.id; let i = $index) {
+          <li class="team surface anim-slide" [style.--i]="i" [style.--team]="row.team.color">
+            <span class="pos">{{ row.position }}<span class="visually-hidden">. mesto</span></span>
+            <div class="info">
+              <span class="name">{{ row.team.name }}</span>
+              <span class="drivers muted">
+                <fa-icon [icon]="faPeopleGroup" />
+                @for (driver of row.drivers; track driver.id; let last = $last) {
+                  <a [routerLink]="['/vozniki', driver.id]">{{ driver.firstName }} {{ driver.lastName }}</a>{{ last ? '' : ', ' }}
+                }
+              </span>
+            </div>
+            <span class="wins muted">{{ row.wins }} zmag</span>
+            <span class="points">{{ row.points }}</span>
+          </li>
+        }
+      </ol>
+    </mat-tab>
+  </mat-tab-group>
+
+  <mat-expansion-panel class="rules">
+    <mat-expansion-panel-header>
+      <mat-panel-title><fa-icon [icon]="faCircleInfo" class="gap" />Kako se računajo točke?</mat-panel-title>
+    </mat-expansion-panel-header>
+    <p>Točke dobi prvih deset na vsaki dirki. Voznik z najhitrejšim krogom dobi še {{ fastestLapPoint }} dodatno točko.</p>
+    <ol class="points-list">
+      @for (p of points; track $index) {
+        <li><span class="muted">{{ $index + 1 }}. mesto</span><strong>{{ p }}</strong></li>
+      }
+    </ol>
+    <p class="muted">Pri enakem številu točk je višje uvrščen voznik z več zmagami.</p>
+  </mat-expansion-panel>
+</div>

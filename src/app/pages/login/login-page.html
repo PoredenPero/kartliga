@@ -1,0 +1,47 @@
+<div class="container page">
+  <app-auth-shell
+    mode="prijava"
+    kicker="Dobrodošel nazaj"
+    title="Na štart, pripravljeni …"
+    text="Prijavi se na dirko, spremljaj svoje čase in mesto v prvenstvu."
+  >
+    <form novalidate (submit)="onSubmit($event)" aria-labelledby="login-title">
+      <h2 id="login-title" class="visually-hidden">Prijava v račun</h2>
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-pošta</mat-label>
+        <input matInput type="email" autocomplete="email" [formField]="loginForm.email" />
+        @if (loginForm.email().touched() && loginForm.email().invalid()) {
+          <mat-error>{{ loginForm.email().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Geslo</mat-label>
+        <input matInput type="password" autocomplete="current-password" [formField]="loginForm.password" />
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          <mat-error>{{ loginForm.password().errors()[0].message }}</mat-error>
+        } @else {
+          <mat-hint>Vsaj 6 znakov</mat-hint>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" class="submit">
+        <fa-icon [icon]="faRightToBracket" class="gap" />Prijava
+      </button>
+    </form>
+
+    <div class="demo">
+      <p class="muted">Demo računi (geslo je poljubno, vsaj 6 znakov):</p>
+      <ul>
+        @for (acc of demoAccounts; track acc.email) {
+          <li>
+            <button type="button" class="demo-btn" (click)="useDemo(acc.email)">
+              {{ acc.email }} <span class="muted">· {{ acc.role }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-auth-shell>
+</div>

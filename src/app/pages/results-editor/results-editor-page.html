@@ -1,0 +1,104 @@
+<div class="container page">
+  @if (race(); as race) {
+    <a [routerLink]="['/dirke', race.id]" class="back link-arrow"><fa-icon [icon]="icons.faArrowLeft" /> Nazaj na dirko</a>
+
+    <app-page-header
+      [kicker]="race.round + '. dirka · vnos sodnika'"
+      [title]="'Rezultati: ' + race.name"
+      description="Vpiši najhitrejši krog in zaostanek za zmagovalcem (oblika 42,318). Mesta, kazni in točke se izračunajo sproti."
+    >
+      <app-status-badge label="Sodnik" tone="role" [dot]="false" />
+    </app-page-header>
+
+    @if (rows().length === 0) {
+      <p class="empty">Na to dirko ni prijavljen noben voznik, zato ni kaj vnesti.</p>
+    } @else {
+      <div role="table" aria-label="Vnos rezultatov" class="rows">
+        <div role="row" class="head-row" [style.grid-template-columns]="columns">
+          <span role="columnheader">Mesto</span>
+          <span role="columnheader">Voznik</span>
+          <span role="columnheader">Naj krog</span>
+          <span role="columnheader">Zaostanek</span>
+          <span role="columnheader">Kazen</span>
+          <span role="columnheader" class="right">Točke</span>
+        </div>
+        @for (p of preview(); track p.driver.id) {
+          <app-driver-row
+            animate.enter="enter-fade"
+            [position]="p.position"
+            [driver]="p.driver"
+            [team]="p.team"
+            [columns]="columns"
+            [linked]="false"
+            [showTeam]="false"
+          >
+            <span role="cell">
+              <input
+                class="time"
+                [class.invalid]="p.row.lap !== '' && p.lapMs === null"
+                [class.fastest-input]="p.fastest"
+                inputmode="decimal"
+                placeholder="42,318"
+                [value]="p.row.lap"
+                [attr.aria-label]="'Najhitrejši krog: ' + p.driver.firstName + ' ' + p.driver.lastName"
+                [attr.aria-invalid]="p.row.lap !== '' && p.lapMs === null"
+                (change)="update(p.driver.id, 'lap', $event)"
+              />
+            </span>
+            <span role="cell">
+              <input
+                class="time"
+                [class.invalid]="p.row.gap !== '' && p.gapMs === null"
+                inputmode="decimal"
+                placeholder="0,000"
+                [value]="p.row.gap"
+                [attr.aria-label]="'Zaostanek: ' + p.driver.firstName + ' ' + p.driver.lastName"
+                [attr.aria-invalid]="p.row.gap !== '' && p.gapMs === null"
+                (change)="update(p.driver.id, 'gap', $event)"
+              />
+            </span>
+            <span role="cell">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="penalty">
+                <mat-select
+                  [value]="p.row.penaltyS"
+                  [aria-label]="'Kazen: ' + p.driver.firstName + ' ' + p.driver.lastName"
+                  (selectionChange)="setPenalty(p.driver.id, $event.value)"
+                >
+                  @for (s of penalties; track s) {
+                    <mat-option [value]="s">{{ s === 0 ? 'Brez' : '+' + s + ' s' }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </span>
+            <span role="cell" class="points right">
+              {{ p.complete ? p.points : '–' }}
+              @if (p.fastest) {
+                <fa-icon [icon]="icons.faStopwatch" class="fl" title="Najhitrejši krog (+1)" />
+              }
+            </span>
+          </app-driver-row>
+        }
+      </div>
+
+      <div class="bar surface" [class.warn]="invalidCount() > 0">
+        @if (invalidCount() > 0) {
+          <fa-icon [icon]="icons.faCircleExclamation" class="warn-icon" />
+          <span>Manjka ali je napačnih še {{ invalidCount() }} časov. Rezultati bodo vidni šele po potrditvi.</span>
+        } @else {
+          <fa-icon [icon]="icons.faCheck" class="ok-icon" />
+          <span>Vsi časi so vpisani. Preveri jih in potrdi rezultate.</span>
+        }
+        <span class="bar-actions">
+          <label class="upload">
+            <fa-icon [icon]="icons.faUpload" class="gap" />Uvozi CSV
+            <input type="file" accept=".csv,.txt" class="visually-hidden" (change)="importCsv($event)" />
+          </label>
+          <button mat-flat-button (click)="save()"><fa-icon [icon]="icons.faCheck" class="gap" />Potrdi rezultate</button>
+        </span>
+      </div>
+      <p class="muted hint">CSV iz časomerilnega sistema: vsaka vrstica <code>startna_številka;naj_krog;zaostanek</code>, npr. <code>27;42,318;0,000</code>.</p>
+    }
+  } @else {
+    <p class="empty">Dirka ne obstaja.</p>
+  }
+</div>

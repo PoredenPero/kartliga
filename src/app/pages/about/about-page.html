@@ -1,0 +1,88 @@
+<div class="container page">
+  <app-page-header
+    kicker="O ligi"
+    title="Kaj je KartLiga"
+    description="KartLiga je amaterska karting liga za vse, ki radi vozijo hitro. Dirke potekajo enkrat mesečno na petih progah po Sloveniji."
+  />
+
+  <section class="facts" aria-label="Liga na kratko">
+    <dl>
+      <div><dt>Razreda</dt><dd>Junior (14–17 let) in Senior (18+)</dd></div>
+      <div><dt>Dirke</dt><dd>8 krogov, enkrat mesečno, od oktobra do marca</dd></div>
+      <div><dt>Proge</dt><dd>{{ league.tracks().length }} dvoranskih prog po Sloveniji</dd></div>
+      <div><dt>Format</dt><dd>10 min prostih voženj, 8 min kvalifikacij, 15 min finale</dd></div>
+      <div><dt>Časi</dt><dd>Meri jih časomerilni sistem proge, potrdi sodnik</dd></div>
+      <div><dt>Oprema</dt><dd>Čelada, rokavice in zaprta obutev so obvezni</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="rules-title">
+    <h2 id="rules-title" class="h2 head">Pravila lige</h2>
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header><mat-panel-title>Kako poteka dirka?</mat-panel-title></mat-expansion-panel-header>
+        <p>Vsaka dirka ima 10 minut prostih voženj, 8 minut kvalifikacij in 15-minutno finale. Štartni vrstni red določijo kvalifikacije.</p>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header><mat-panel-title>Točkovanje</mat-panel-title></mat-expansion-panel-header>
+        <p>Prvih deset v finalu dobi točke {{ points }}. Najhitrejši krog prinese še {{ fastestLapPoint }} točko.</p>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header><mat-panel-title>Kazni</mat-panel-title></mat-expansion-panel-header>
+        <p>Rezanje zavoja: +5 s. Nevarna vožnja ali zaletavanje: +10 s. O kazni odloči sodnik, voznik se lahko pritoži v 30 minutah po dirki.</p>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header><mat-panel-title>Prijava in odjava</mat-panel-title></mat-expansion-panel-header>
+        <p>Na dirko se prijaviš v aplikaciji. Ko so mesta zasedena, se vpišeš v čakalno vrsto. Odjava je možna do 24 ur pred dirko.</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </section>
+
+  <section class="section" aria-labelledby="tracks-title">
+    <h2 id="tracks-title" class="h2 head">Proge</h2>
+    <div class="grid grid-3 tracks">
+      @for (track of league.tracks(); track track.id; let i = $index) {
+        <article class="surface track anim-up" [style.--i]="i">
+          <app-track-outline [path]="track.outline" />
+          <h3>{{ track.name }}</h3>
+          <p class="muted">{{ track.city }} · {{ track.lengthM }} m</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title" class="h2 head">Kontakt</h2>
+      <p class="muted">Imaš vprašanje o ligi, prijavi ali sponzorstvu? Piši nam.</p>
+      <ul class="contact-list">
+        <li><fa-icon [icon]="icons.faEnvelope" /><a href="mailto:info@kartliga.si">info&#64;kartliga.si</a></li>
+        <li><fa-icon [icon]="icons.faPhone" />041 123 456</li>
+      </ul>
+    </div>
+    <form class="surface contact-form" novalidate (submit)="onSubmit($event)" aria-label="Kontaktni obrazec">
+      <mat-form-field appearance="outline">
+        <mat-label>Ime</mat-label>
+        <input matInput autocomplete="name" [formField]="contactForm.name" />
+        @if (contactForm.name().touched() && contactForm.name().invalid()) {
+          <mat-error>{{ contactForm.name().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>E-pošta</mat-label>
+        <input matInput type="email" autocomplete="email" [formField]="contactForm.email" />
+        @if (contactForm.email().touched() && contactForm.email().invalid()) {
+          <mat-error>{{ contactForm.email().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Sporočilo</mat-label>
+        <textarea matInput rows="4" [formField]="contactForm.message"></textarea>
+        @if (contactForm.message().touched() && contactForm.message().invalid()) {
+          <mat-error>{{ contactForm.message().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+      <button mat-flat-button type="submit"><fa-icon [icon]="icons.faPaperPlane" class="gap" />Pošlji sporočilo</button>
+    </form>
+  </section>
+</div>

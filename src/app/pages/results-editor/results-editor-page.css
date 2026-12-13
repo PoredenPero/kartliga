@@ -1,0 +1,130 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.time {
+  width: 100%;
+  max-width: 120px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  border: 1px solid #3a4256;
+  background: var(--kl-bg);
+  color: var(--kl-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.time::placeholder {
+  color: #59627a;
+}
+
+.time:focus {
+  outline: none;
+  border-color: var(--kl-red);
+  box-shadow: 0 0 0 3px rgba(255, 51, 71, 0.25);
+}
+
+.time.invalid {
+  border-color: #ff6b7a;
+  background: rgba(255, 51, 71, 0.08);
+}
+
+.time.fastest-input {
+  color: var(--kl-purple);
+  font-weight: 600;
+  border-color: rgba(185, 140, 255, 0.6);
+}
+
+.penalty {
+  width: 140px;
+}
+
+.fl {
+  color: var(--kl-purple);
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+
+.bar.warn {
+  background: rgba(255, 204, 51, 0.07);
+  border-color: rgba(255, 204, 51, 0.35);
+}
+
+.warn-icon {
+  color: var(--kl-gold);
+}
+
+.ok-icon {
+  color: var(--kl-green);
+}
+
+.bar-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.upload {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid #3a4256;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.upload:hover {
+  background: var(--kl-raised);
+}
+
+.upload:focus-within {
+  outline: 3px solid var(--kl-gold);
+  outline-offset: 2px;
+}
+
+.gap {
+  margin-right: 8px;
+}
+
+.hint {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+code {
+  background: var(--kl-raised);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Urejevalnik je širok, na telefonu se pomika vodoravno. */
+.rows {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .rows .head-row,
+  .rows app-driver-row {
+    grid-template-columns: 44px 140px 110px 110px 130px 50px !important;
+    min-width: 640px;
+  }
+}

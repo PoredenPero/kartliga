@@ -1,0 +1,148 @@
+<div class="container page">
+  <a routerLink="/dirke" class="back link-arrow"><fa-icon [icon]="icons.faArrowLeft" /> Vse dirke</a>
+
+  @if (race(); as race) {
+    <section class="hero surface anim-up">
+      <div class="info">
+        @if (badge(); as badge) {
+          <app-status-badge [label]="badge.label" [tone]="badge.tone" />
+        }
+        <p class="kicker">{{ race.round }}. dirka · Zimska liga 2026/27</p>
+        <h1 class="display">{{ race.name }}</h1>
+        <ul class="facts">
+          <li><fa-icon [icon]="icons.faCalendarDays" />{{ dateText() }}</li>
+          <li><fa-icon [icon]="icons.faLocationDot" />{{ track()?.name }}, {{ track()?.city }}</li>
+          <li><fa-icon [icon]="icons.faRoad" />Dolžina proge {{ track()?.lengthM }} m</li>
+          <li><fa-icon [icon]="icons.faUsers" />{{ race.registeredIds.length }} / {{ race.maxDrivers }} prijavljenih</li>
+        </ul>
+        @if (race.status !== 'koncana') {
+          <app-countdown [target]="race.date" />
+        }
+      </div>
+      <div class="map">
+        <app-track-outline [path]="track()?.outline ?? ''" />
+      </div>
+    </section>
+
+    <section class="panel surface anim-up" style="--i: 1" aria-labelledby="signup-title">
+      <h2 id="signup-title" class="h2">
+        {{ race.status === 'koncana' ? 'Dirka je končana' : 'Prijava na dirko' }}
+      </h2>
+
+      @if (race.status !== 'koncana') {
+        <div class="cap">
+          <mat-progress-bar
+            mode="determinate"
+            [value]="cap()?.percent ?? 0"
+            [class]="cap()?.barClass ?? ''"
+            aria-label="Zasedenost dirke"
+          />
+          <span class="muted">{{ race.registeredIds.length }} od {{ race.maxDrivers }} mest zasedenih</span>
+        </div>
+      }
+
+      <div class="actions">
+        @if (race.status === 'odprte') {
+          @if (!auth.isLoggedIn()) {
+            <p class="muted">Za prijavo na dirko se moraš prijaviti v svoj račun.</p>
+            <a mat-flat-button routerLink="/prijava">Prijava v račun</a>
+            <a mat-stroked-button routerLink="/registracija">Ustvari račun</a>
+          } @else if (myDriverId() === null) {
+            <p class="muted">
+              Na dirko se lahko prijavijo samo vozniki s potrjenim profilom.
+              @if (auth.role() === 'voznik') {
+                Tvoj profil čaka na potrditev administratorja.
+              }
+            </p>
+          } @else if (isRegistered()) {
+            <p class="ok">Prijavljen si na to dirko. Vidimo se na štartu!</p>
+            <button mat-stroked-button (click)="unregister()">Odjavi se z dirke</button>
+          } @else {
+            <button mat-flat-button (click)="register()">
+              <fa-icon [icon]="icons.faFlagCheckered" class="gap" />
+              {{ isFull() ? 'Vpiši me v čakalno vrsto' : 'Prijavi me na dirko' }}
+            </button>
+          }
+        } @else if (race.status === 'zaprte') {
+          <p class="muted">Prijave na to dirko še niso odprte. Odpre jih administrator lige.</p>
+        } @else {
+          <p class="muted">Rezultati so potrjeni in upoštevani v lestvici prvenstva.</p>
+        }
+
+        @if (canJudge()) {
+          <a
+            mat-stroked-button
+            [routerLink]="['/sodnik/dirke', race.id]"
+            matTooltip="Na voljo samo sodniku in administratorju"
+          >
+            <fa-icon [icon]="icons.faGavel" class="gap" />Vnos rezultatov
+          </a>
+        }
+      </div>
+    </section>
+
+    @if (results().length > 0) {
+      <section class="section" aria-labelledby="results-title">
+        <h2 id="results-title" class="h2 head">Rezultati finala</h2>
+        <div role="table" aria-label="Rezultati dirke" class="rows">
+          <div role="row" class="head-row" [style.grid-template-columns]="resultColumns">
+            <span role="columnheader">Mesto</span>
+            <span role="columnheader">Voznik</span>
+            <span role="columnheader" class="opt">Naj krog</span>
+            <span role="columnheader" class="right opt">Zaostanek</span>
+            <span role="columnheader" class="opt kazen">Kazen</span>
+            <span role="columnheader" class="right">Točke</span>
+          </div>
+          @for (row of results(); track row.driver.id; let i = $index) {
+            <app-driver-row
+              class="anim-slide"
+              [style.--i]="i"
+              [position]="row.result.position"
+              [driver]="row.driver"
+              [team]="row.team"
+              [columns]="resultColumns"
+              [highlight]="i === 0"
+            >
+              <span role="cell" class="mono opt" [class.fastest]="row.fastest">
+                @if (row.fastest) {
+                  <fa-icon [icon]="icons.faStopwatch" class="gap" /><span class="visually-hidden">Najhitrejši krog: </span>
+                }
+                {{ row.lap }}
+              </span>
+              <span role="cell" class="mono right muted opt">{{ row.gap }}</span>
+              <span role="cell" class="opt kazen">
+                @if (row.result.penaltyS > 0) {
+                  <app-status-badge
+                    [label]="'+' + row.result.penaltyS + ' s · ' + (row.result.penaltyReason ?? 'kazen')"
+                    tone="danger"
+                    [dot]="false"
+                  />
+                } @else {
+                  <span class="muted">–</span>
+                }
+              </span>
+              <span role="cell" class="points right">{{ row.points }}</span>
+            </app-driver-row>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="section" aria-labelledby="drivers-title">
+      <h2 id="drivers-title" class="h2 head">Prijavljeni vozniki ({{ registered().length }})</h2>
+      <div class="grid grid-4">
+        @for (item of registered(); track item.driver.id; let i = $index) {
+          <app-driver-card class="anim-up" [style.--i]="i" [driver]="item.driver" [team]="item.team" />
+        } @empty {
+          <p class="empty">Na to dirko še ni prijavljen noben voznik.</p>
+        }
+      </div>
+    </section>
+  } @else {
+    <div class="empty">
+      <h1 class="h2">Dirka ne obstaja</h1>
+      <p>Dirke s to številko ni v koledarju.</p>
+      <a mat-flat-button routerLink="/dirke">Na koledar dirk</a>
+    </div>
+  }
+</div>

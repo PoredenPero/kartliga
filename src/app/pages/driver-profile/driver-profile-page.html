@@ -1,0 +1,98 @@
+<div class="container page">
+  <a routerLink="/vozniki" class="back link-arrow"><fa-icon [icon]="icons.faArrowLeft" /> Vsi vozniki</a>
+
+  @if (driver(); as driver) {
+    <div class="profile">
+      <section class="id-card anim-up" [style.--team]="team()?.color" aria-labelledby="driver-name">
+        <span class="big" aria-hidden="true" [attr.data-num]="driver.number"></span>
+        <p class="kicker team-name">{{ team()?.name }}</p>
+        <h1 id="driver-name" class="display">{{ driver.firstName }}<br />{{ driver.lastName }}</h1>
+        @if (standing(); as s) {
+          <app-status-badge
+            [label]="s.position === 1 ? 'Vodilni v prvenstvu' : s.position + '. mesto v prvenstvu'"
+            [tone]="s.position === 1 ? 'warning' : 'success'"
+          />
+        }
+        <dl class="rows-dl">
+          <div><dt>Razred</dt><dd>{{ driver.driverClass }}</dd></div>
+          <div><dt>Startna številka</dt><dd>{{ driver.number }}</dd></div>
+          <div><dt>Točke</dt><dd>{{ standing()?.points ?? 0 }}</dd></div>
+          <div><dt>V ligi od</dt><dd>{{ driver.memberSince }}</dd></div>
+        </dl>
+      </section>
+
+      <div class="main">
+        <div class="grid grid-4">
+          <app-stat-tile class="anim-up" style="--i: 1" label="Dirke" [value]="stats()?.races ?? 0" [icon]="icons.faFlagCheckered" />
+          <app-stat-tile class="anim-up" style="--i: 2" label="Zmage" [value]="stats()?.wins ?? 0" [icon]="icons.faTrophy" tone="gold" />
+          <app-stat-tile class="anim-up" style="--i: 3" label="Stopničke" [value]="stats()?.podiums ?? 0" [icon]="icons.faMedal" />
+          <app-stat-tile class="anim-up" style="--i: 4" label="Naj krog" [value]="bestLap()" [icon]="icons.faStopwatch" tone="purple" />
+        </div>
+
+        <section class="chart surface anim-up" style="--i: 5" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <h2 id="chart-title" class="chart-title">Uvrstitve po dirkah</h2>
+            <span class="muted">Zimska liga 2026/27</span>
+          </div>
+          @if (chart().length > 0) {
+            <svg viewBox="0 0 540 160" role="img" [attr.aria-label]="chartLabel()">
+              @for (line of gridLines(); track line.pos) {
+                <line x1="44" [attr.y1]="line.y" x2="530" [attr.y2]="line.y" class="grid-line" />
+                <text x="8" [attr.y]="line.y + 4" class="axis">{{ line.pos }}.</text>
+              }
+              <polyline [attr.points]="chartLine()" class="line" [style.stroke]="team()?.color" pathLength="1" />
+              @for (p of chart(); track $index) {
+                <circle
+                  [attr.cx]="p.x"
+                  [attr.cy]="p.y"
+                  r="6"
+                  class="dot"
+                  [class.win]="p.position === 1"
+                  [style.stroke]="team()?.color"
+                  [style.animation-delay]="0.4 + $index * 0.15 + 's'"
+                />
+                <text [attr.x]="p.x" y="150" text-anchor="middle" class="axis">{{ p.label }}</text>
+              }
+            </svg>
+          } @else {
+            <p class="empty">Voznik v tej sezoni še ni odpeljal nobene dirke.</p>
+          }
+        </section>
+      </div>
+    </div>
+
+    @if (history().length > 0) {
+      <section class="section" aria-labelledby="history-title">
+        <h2 id="history-title" class="h2 head">Rezultati sezone</h2>
+        <ol class="history">
+          @for (h of history(); track h.race.id; let i = $index) {
+            <li class="anim-slide" [style.--i]="i">
+              <span class="pos" [class.win]="h.position === 1">{{ h.position }}.</span>
+              <a class="race-name" [routerLink]="['/dirke', h.race.id]">{{ h.race.name }}</a>
+              <span class="muted opt-sm">{{ h.date }}</span>
+              <span class="mono opt-sm" [class.fastest]="h.fastest">{{ h.lap }}</span>
+              <span class="points">{{ h.points }} <small class="muted">točk</small></span>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    <section class="section" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title" class="h2 head">Prijavljen na dirke</h2>
+      <div class="grid grid-3">
+        @for (race of upcoming(); track race.id; let i = $index) {
+          <app-race-card class="anim-up" [style.--i]="i" [race]="race" />
+        } @empty {
+          <p class="empty">Voznik trenutno ni prijavljen na nobeno prihajajočo dirko.</p>
+        }
+      </div>
+    </section>
+  } @else {
+    <div class="empty">
+      <h1 class="h2">Voznik ne obstaja</h1>
+      <p>Voznika s to številko ni v ligi.</p>
+      <a mat-flat-button routerLink="/vozniki">Na seznam voznikov</a>
+    </div>
+  }
+</div>

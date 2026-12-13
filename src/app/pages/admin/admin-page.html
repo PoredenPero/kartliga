@@ -1,0 +1,112 @@
+<div class="container page">
+  <app-page-header
+    kicker="Samo za administratorja"
+    title="Administracija"
+    description="Upravljanje sezone: odpiranje prijav na dirke, vnos rezultatov in pregled uporabnikov."
+  >
+    <app-status-badge label="Administrator" tone="role" [dot]="false" />
+  </app-page-header>
+
+  <section class="grid grid-4" aria-label="Pregled lige">
+    <app-stat-tile class="anim-up" style="--i: 1" label="Vozniki" [value]="league.drivers().length" [icon]="icons.faUsers" />
+    <app-stat-tile class="anim-up" style="--i: 2" label="Dirke v sezoni" [value]="league.races().length" [icon]="icons.faCalendarDays" />
+    <app-stat-tile
+      class="anim-up"
+      style="--i: 3"
+      label="Končane dirke"
+      [value]="league.completedRaces().length"
+      [icon]="icons.faFlagCheckered"
+    />
+    <app-stat-tile
+      class="anim-up"
+      style="--i: 4"
+      label="Prijave na prihajajoče"
+      [value]="totalRegistrations()"
+      [icon]="icons.faGavel"
+      tone="gold"
+    />
+  </section>
+
+  <section class="section" aria-labelledby="races-title">
+    <h2 id="races-title" class="h2 head">Dirke sezone</h2>
+    <div class="table-wrap surface">
+      <table mat-table [dataSource]="league.races()" aria-labelledby="races-title">
+        <ng-container matColumnDef="round">
+          <th mat-header-cell *matHeaderCellDef>Krog</th>
+          <td mat-cell *matCellDef="let race" class="round">{{ race.round }}.</td>
+        </ng-container>
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Dirka</th>
+          <td mat-cell *matCellDef="let race">
+            <a [routerLink]="['/dirke', race.id]" class="race-link">{{ race.name }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Datum</th>
+          <td mat-cell *matCellDef="let race" class="mono">{{ date(race) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="registered">
+          <th mat-header-cell *matHeaderCellDef>Prijave</th>
+          <td mat-cell *matCellDef="let race" class="mono">{{ race.registeredIds.length }} / {{ race.maxDrivers }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Stanje</th>
+          <td mat-cell *matCellDef="let race">
+            <app-status-badge [label]="badge(race).label" [tone]="badge(race).tone" />
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="open">
+          <th mat-header-cell *matHeaderCellDef>Prijave odprte</th>
+          <td mat-cell *matCellDef="let race">
+            @if (race.status !== 'koncana') {
+              <mat-slide-toggle
+                [checked]="race.status === 'odprte'"
+                (change)="toggle(race, $event)"
+                [aria-label]="'Prijave odprte: ' + race.name"
+              />
+            } @else {
+              <span class="muted">–</span>
+            }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Dejanja</span></th>
+          <td mat-cell *matCellDef="let race" class="right">
+            <a mat-stroked-button [routerLink]="['/sodnik/dirke', race.id]">
+              {{ race.status === 'koncana' ? 'Uredi rezultate' : 'Vnos rezultatov' }}
+            </a>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="raceColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: raceColumns"></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="users-title">
+    <h2 id="users-title" class="h2 head">Uporabniki in vloge</h2>
+    <div class="table-wrap surface">
+      <table mat-table [dataSource]="users" aria-labelledby="users-title">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Ime</th>
+          <td mat-cell *matCellDef="let user"><fa-icon [icon]="icons.faUserShield" class="gap" />{{ user.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>E-pošta</th>
+          <td mat-cell *matCellDef="let user" class="muted">{{ user.email }}</td>
+        </ng-container>
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Vloga</th>
+          <td mat-cell *matCellDef="let user">
+            <app-status-badge [label]="user.roleLabel" tone="role" [dot]="false" />
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: userColumns"></tr>
+      </table>
+    </div>
+    <p class="muted note">
+      Dodeljevanje vlog bo delovalo, ko bo povezano zaledje (Node.js) s podatkovno bazo. Zdaj je seznam statičen.
+    </p>
+  </section>
+</div>

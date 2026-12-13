@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--kl-line);
+}
+
+mat-toolbar {
+  height: 68px;
+  padding: 0;
+  background: rgba(18, 21, 29, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.logo em {
+  font-style: inherit;
+  color: var(--kl-red);
+}
+
+.flag {
+  width: 26px;
+  height: 20px;
+  border-radius: 3px;
+  transform: skewX(-12deg);
+  transition: transform 0.3s var(--kl-ease);
+}
+
+.logo:hover .flag {
+  transform: skewX(-12deg) rotate(-8deg) scale(1.1);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  height: 100%;
+}
+
+.links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kl-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--kl-red);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--kl-ease);
+}
+
+.links a:hover,
+.links a.on {
+  color: var(--kl-text);
+}
+
+.links a.on::after {
+  transform: scaleX(1);
+}
+
+.end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user {
+  --mat-button-text-horizontal-padding: 8px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--kl-raised);
+  border: 2px solid var(--kl-red);
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.chev {
+  font-size: 11px;
+  margin-left: 8px;
+  color: var(--kl-muted);
+}
+
+.mi {
+  width: 18px;
+  margin-right: 12px;
+  color: var(--kl-muted);
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .links,
+  .role,
+  .chev {
+    display: none;
+  }
+  /* Ime ostane dostopno bralnikom zaslona, vidni so samo inicialki. */
+  .user-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .hide-sm {
+    display: none;
+  }
+}

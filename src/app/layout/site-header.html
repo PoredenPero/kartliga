@@ -1,0 +1,58 @@
+<mat-toolbar>
+  <div class="container bar">
+    <a routerLink="/" class="logo" aria-label="KartLiga – domov">
+      <span class="flag check" aria-hidden="true"></span>
+      <span aria-hidden="true">KART<em>LIGA</em></span>
+    </a>
+
+    <nav class="links" aria-label="Glavna navigacija">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="end">
+      @if (auth.user(); as user) {
+        <app-status-badge class="role" [label]="roleLabel()" tone="role" [dot]="false" />
+        <button mat-button class="user" [matMenuTriggerFor]="userMenu">
+          <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+          <span class="user-name">{{ user.name }}</span>
+          <fa-icon [icon]="icons.faChevronDown" class="chev" />
+        </button>
+        <mat-menu #userMenu="matMenu" xPosition="before">
+          @if (user.driverId) {
+            <a mat-menu-item [routerLink]="['/vozniki', user.driverId]">
+              <fa-icon [icon]="icons.faUser" class="mi" />Moj profil
+            </a>
+          }
+          @if (user.role === 'sodnik' || user.role === 'admin') {
+            <a mat-menu-item routerLink="/dirke">
+              <fa-icon [icon]="icons.faGavel" class="mi" />Vnos rezultatov
+            </a>
+          }
+          @if (user.role === 'admin') {
+            <a mat-menu-item routerLink="/admin">
+              <fa-icon [icon]="icons.faGaugeHigh" class="mi" />Administracija
+            </a>
+          }
+          <mat-divider />
+          <button mat-menu-item (click)="logout()">
+            <fa-icon [icon]="icons.faRightFromBracket" class="mi" />Odjava
+          </button>
+        </mat-menu>
+      } @else {
+        <a mat-button routerLink="/prijava" class="hide-sm">Prijava</a>
+        <a mat-flat-button routerLink="/registracija" class="hide-sm">Registracija</a>
+      }
+      <button mat-icon-button class="burger" aria-label="Odpri meni" (click)="menuToggle.emit()">
+        <fa-icon [icon]="icons.faBars" />
+      </button>
+    </div>
+  </div>
+</mat-toolbar>

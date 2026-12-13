@@ -1,0 +1,98 @@
+.facts dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  border-top: 2px solid var(--kl-text);
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--kl-line);
+}
+
+.facts dt {
+  font-family: var(--kl-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--kl-muted);
+}
+
+.head {
+  margin-bottom: 16px;
+}
+
+.track {
+  padding: 18px;
+}
+
+.track app-track-outline {
+  height: 90px;
+  margin-bottom: 12px;
+}
+
+.track h3 {
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.track p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.contact-list fa-icon {
+  width: 18px;
+  margin-right: 10px;
+  color: var(--kl-red);
+}
+
+.contact-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-form button {
+  align-self: flex-start;
+}
+
+.gap {
+  margin-right: 8px;
+}
+
+@media (max-width: 800px) {
+  .facts dl {
+    grid-template-columns: 1fr;
+  }
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

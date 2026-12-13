@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "sikana": {
+    "kartliga": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -24,17 +24,15 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["src/material-theme.scss", "src/styles.css"]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "900kB",
+                  "maximumError": "1.5MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -56,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "sikana:build:production"
+              "buildTarget": "kartliga:build:production"
             },
             "development": {
-              "buildTarget": "sikana:build:development"
+              "buildTarget": "kartliga:build:development"
             }
           },
           "defaultConfiguration": "development"

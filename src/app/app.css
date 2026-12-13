@@ -1,0 +1,83 @@
+mat-sidenav-container {
+  background: transparent;
+  min-height: 100vh;
+}
+
+mat-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--kl-gold);
+  color: #0b0d12;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+mat-sidenav {
+  width: 280px;
+}
+
+.drawer {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drawer-logo {
+  margin: 0;
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.drawer-logo em {
+  font-style: inherit;
+  color: var(--kl-red);
+}
+
+.drawer nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer nav a {
+  padding: 14px 12px;
+  border-radius: var(--kl-radius);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--kl-muted);
+  border-left: 3px solid transparent;
+}
+
+.drawer nav a.on {
+  color: var(--kl-text);
+  background: var(--kl-card);
+  border-left-color: var(--kl-red);
+}
+
+.drawer-actions {
+  display: grid;
+  gap: 10px;
+}

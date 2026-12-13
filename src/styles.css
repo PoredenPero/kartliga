@@ -1,1 +1,382 @@
-/* You can add global styles to this file, and also import other style files */
+/* Skupni slogi aplikacije KartLiga: barve, pisave, postavitev in animacije. */
+
+:root {
+  --kl-bg: #0b0d12;
+  --kl-panel: #12151d;
+  --kl-card: #181c26;
+  --kl-raised: #202534;
+  --kl-line: #2a3040;
+  --kl-text: #f2f4f8;
+  --kl-muted: #a3abbd;
+  --kl-red: #ff3347;
+  --kl-red-btn: #d9142a;
+  --kl-gold: #ffcc33;
+  --kl-silver: #c9d1de;
+  --kl-bronze: #e0915a;
+  --kl-green: #3ddc84;
+  --kl-purple: #b98cff;
+  --kl-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --kl-body: 'Inter', system-ui, sans-serif;
+  --kl-radius: 4px;
+  --kl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--kl-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kl-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Postavitev ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page {
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .page {
+    padding-top: 24px;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Tipografija ---------- */
+
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--kl-red);
+}
+
+.display {
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.3px;
+}
+
+.h2 {
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.muted {
+  color: var(--kl-muted);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.link-arrow {
+  color: var(--kl-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link-arrow:hover {
+  color: var(--kl-text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Gradniki ---------- */
+
+/* Karirasta zastava (vzorec) */
+.check {
+  background-image: conic-gradient(#fff 25%, #111 0 50%, #fff 0 75%, #111 0);
+  background-size: 12px 12px;
+}
+
+.surface {
+  background: var(--kl-card);
+  border: 1px solid var(--kl-line);
+  border-radius: var(--kl-radius);
+}
+
+.btn-icon-gap fa-icon {
+  margin-right: 8px;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--kl-muted);
+  border: 1px dashed var(--kl-line);
+  border-radius: var(--kl-radius);
+}
+
+/* Barva vrstice napredka glede na zasedenost */
+.bar-warn {
+  --mat-progress-bar-active-indicator-color: var(--kl-gold);
+}
+
+.bar-full {
+  --mat-progress-bar-active-indicator-color: var(--kl-red);
+}
+
+/* Material: polja v temni temi */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+/* ---------- Animacije ---------- */
+
+@keyframes kl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kl-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scaleY(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes kl-stripe {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 24px;
+  }
+}
+
+/* Element se ob prikazu dvigne; --i določa zamik (za zaporedne elemente). */
+.anim-up {
+  animation: kl-fade-up 0.55s var(--kl-ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.anim-slide {
+  animation: kl-slide-in 0.5s var(--kl-ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Angular animate.enter / animate.leave */
+.enter-fade {
+  animation: kl-fade-up 0.35s var(--kl-ease) both;
+}
+
+.leave-fade {
+  animation: kl-fade-in 0.2s reverse both;
+}
+
+/* Prehod med stranmi (View Transitions API) */
+::view-transition-old(root) {
+  animation: 0.18s ease-out both kl-fade-in reverse;
+}
+
+::view-transition-new(root) {
+  animation: 0.3s var(--kl-ease) both kl-fade-up;
+}
+
+/* Uporabniki, ki imajo v sistemu izklopljene animacije, jih ne vidijo. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ---------- Tabele iz vrstic (DriverRow) ---------- */
+
+/* Lestvica kot časomerilna tabla: vrstice se držijo skupaj, ločuje jih tanka črta. */
+.rows {
+  display: grid;
+  gap: 0;
+  border-top: 2px solid var(--kl-text);
+}
+
+.head-row {
+  display: grid;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--kl-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--kl-muted);
+}
+
+.right {
+  text-align: right;
+}
+
+.fastest {
+  color: var(--kl-purple);
+  font-weight: 600;
+}
+
+.points {
+  font-family: var(--kl-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Na telefonu ostanejo samo mesto, voznik in zadnji stolpec; stolpci z razredom .opt se skrijejo. */
+@media (max-width: 640px) {
+  .rows .head-row,
+  .rows app-driver-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto !important;
+  }
+  .rows .opt {
+    display: none;
+  }
+}

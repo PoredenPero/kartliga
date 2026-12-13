@@ -1,0 +1,128 @@
+// Tema za Angular Material (Material 3).
+// mat.theme() ustvari CSS spremenljivke (--mat-sys-*), ki jih uporabljajo vse Material komponente.
+// Spodaj jih prilagodimo temni dirkalni barvni shemi aplikacije KartLiga.
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$red-palette,
+        tertiary: mat.$violet-palette,
+      ),
+      typography: (
+        plain-family: 'Inter, system-ui, sans-serif',
+        brand-family: '"Barlow Condensed", "Arial Narrow", sans-serif',
+      ),
+      density: 0,
+    )
+  );
+
+  // Sistemske barve: ozadja in besedilo naše teme.
+  @include mat.theme-overrides(
+    (
+      surface: #0b0d12,
+      surface-container-lowest: #07080c,
+      surface-container-low: #12151d,
+      surface-container: #181c26,
+      surface-container-high: #202534,
+      surface-container-highest: #262c3b,
+      on-surface: #f2f4f8,
+      on-surface-variant: #a3abbd,
+      outline: #59627a,
+      outline-variant: #2a3040,
+      primary: #ff5a6a,
+      on-primary: #1a0004,
+      secondary-container: #4a1520,
+      on-secondary-container: #f2f4f8,
+      corner-full: 999px,
+    )
+  );
+
+  // Glavni gumb (mat-flat-button) je rdeč z belim besedilom.
+  @include mat.button-overrides(
+    (
+      filled-container-color: #d9142a,
+      filled-label-text-color: #ffffff,
+      filled-container-shape: 3px,
+      outlined-container-shape: 3px,
+      text-container-shape: 3px,
+      outlined-outline-color: #3a4256,
+      outlined-label-text-color: #f2f4f8,
+      text-label-text-color: #f2f4f8,
+    )
+  );
+
+  @include mat.card-overrides(
+    (
+      outlined-container-color: #181c26,
+      outlined-outline-color: #2a3040,
+      outlined-container-shape: 4px,
+    )
+  );
+
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: #12151d,
+      container-text-color: #f2f4f8,
+    )
+  );
+
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: #3ddc84,
+      track-color: #2a3040,
+      active-indicator-height: 4px,
+      track-height: 4px,
+      track-shape: 0,
+    )
+  );
+
+  @include mat.chips-overrides(
+    (
+      container-shape-radius: 3px,
+      outline-color: #2a3040,
+      selected-label-text-color: #f2f4f8,
+      label-text-color: #a3abbd,
+      with-icon-selected-icon-color: #ff5a6a,
+    )
+  );
+
+  @include mat.tabs-overrides(
+    (
+      active-indicator-color: #ff3347,
+      active-focus-indicator-color: #ff3347,
+      active-hover-indicator-color: #ff3347,
+      active-label-text-color: #f2f4f8,
+      active-focus-label-text-color: #f2f4f8,
+      active-hover-label-text-color: #f2f4f8,
+      inactive-label-text-color: #a3abbd,
+      divider-color: #2a3040,
+    )
+  );
+
+  @include mat.sidenav-overrides(
+    (
+      container-background-color: #12151d,
+      container-text-color: #f2f4f8,
+    )
+  );
+
+  @include mat.table-overrides(
+    (
+      background-color: #181c26,
+      header-headline-color: #a3abbd,
+      row-item-outline-color: #2a3040,
+    )
+  );
+}
+
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  min-height: 100%;
+}

@@ -1,0 +1,202 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.id-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--kl-radius);
+  padding: 26px;
+  background: var(--kl-panel);
+  border-top: 8px solid var(--team);
+}
+
+/* Okrasna številka je v ::after, ker je samo dekoracija (bralnik jo prebere v seznamu spodaj). */
+.big::after {
+  content: attr(data-num);
+}
+
+.big {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 130px;
+  line-height: 0.8;
+  color: var(--team);
+  opacity: 0.35;
+}
+
+.team-name {
+  position: relative;
+  color: var(--kl-text);
+  margin: 0;
+}
+
+h1 {
+  position: relative;
+  font-size: 46px;
+  margin: 80px 0 12px;
+}
+
+app-status-badge {
+  position: relative;
+}
+
+.rows-dl {
+  position: relative;
+  margin: 20px 0 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.rows-dl div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 8px;
+}
+
+dt {
+  color: #c4cad8;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.chart {
+  padding: 18px 20px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+}
+
+.grid-line {
+  stroke: var(--kl-line);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--kl-muted);
+  font-size: 12px;
+  font-family: var(--kl-body);
+}
+
+.line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: kl-draw 1.4s var(--kl-ease) both 0.2s;
+}
+
+.dot {
+  fill: var(--kl-bg);
+  stroke-width: 3;
+  animation: kl-fade-in 0.3s both;
+}
+
+.dot.win {
+  fill: var(--kl-gold);
+  stroke: var(--kl-gold) !important;
+}
+
+.head {
+  margin-bottom: 16px;
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-top: 2px solid var(--kl-text);
+}
+
+.history li:nth-child(odd) {
+  background: #0f1218;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 110px 90px 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--kl-line);
+}
+
+.pos {
+  font-family: var(--kl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.pos.win {
+  color: var(--kl-gold);
+}
+
+.race-name {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.race-name:hover {
+  text-decoration: underline;
+}
+
+.history .points {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .history li {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  .opt-sm {
+    display: none;
+  }
+}
