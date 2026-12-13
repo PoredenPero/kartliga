@@ -1,0 +1,28 @@
+KartLiga – spletna aplikacija za karting ligo
+Avtor: Gašper Peteršič
+
+1. Izvorna koda Angular projekta (Git repozitorij):
+   https://github.com/PoredenPero/kartliga
+
+2. README.md s projektno dokumentacijo:
+   https://github.com/PoredenPero/kartliga/blob/main/README.md
+
+3. Osnutki zaslonov:
+   https://github.com/PoredenPero/kartliga/blob/main/docs/osnutki-zaslonov.png
+   (priložena tudi kot datoteka osnutki-zaslonov.png)
+
+4. Načrt dela – GitHub Projects:
+   https://github.com/users/PoredenPero/projects/1
+   Načrt v datoteki: https://github.com/PoredenPero/kartliga/blob/main/docs/nacrt-dela.md
+
+5. Posnetki zaslona končnega uporabniškega vmesnika:
+   https://github.com/PoredenPero/kartliga/tree/main/docs/posnetki
+   (priloženi tudi kot datoteke 01–13 za računalnik in 20–23 za telefon)
+
+Zagon projekta:
+   git clone https://github.com/PoredenPero/kartliga.git
+   cd kartliga
+   npm install
+   npm start
+   Nato odpri http://localhost:4200
+   Demo računi so opisani v README (razdelek 9).
